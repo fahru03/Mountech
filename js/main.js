@@ -42,25 +42,27 @@ if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
 
   const revealGroups = [
-    { selector: ".reveal-up", x: 0, y: 32 },
-    { selector: ".reveal-left", x: -36, y: 0 },
-    { selector: ".reveal-right", x: 36, y: 0 },
+    { selector: ".reveal-up", x: 0, y: 50 },
+    { selector: ".reveal-left", x: -50, y: 0 },
+    { selector: ".reveal-right", x: 50, y: 0 },
   ];
 
   revealGroups.forEach((group) => {
     gsap.utils.toArray(group.selector).forEach((element) => {
       gsap.fromTo(
         element,
-        { opacity: 0, x: group.x, y: group.y },
+        { opacity: 0, x: group.x, y: group.y, scale: 0.95 },
         {
           opacity: 1,
           x: 0,
           y: 0,
-          duration: 0.9,
-          ease: "power3.out",
+          scale: 1,
+          duration: 1.2,
+          ease: "expo.out",
           scrollTrigger: {
             trigger: element,
             start: "top 85%",
+            toggleActions: "play none none reverse",
           },
         }
       );
